@@ -1,0 +1,2045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SportsTalent India - AI-Powered Sports Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .sport-card { transition: all 0.3s ease; }
+        .sport-card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.15); }
+        .modal { backdrop-filter: blur(10px); }
+        .progress-ring { transform: rotate(-90deg); }
+        .leaderboard-item { animation: slideIn 0.5s ease-out; }
+        @keyframes slideIn { from { opacity: 0; transform: translateX(-20px); } to { opacity: 1; transform: translateX(0); } }
+        .quiz-option:hover { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .upload-zone { border: 2px dashed #cbd5e0; transition: all 0.3s ease; }
+        .upload-zone:hover { border-color: #4299e1; background-color: #ebf8ff; }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen">
+    <!-- Login Page -->
+    <div id="loginPage" class="min-h-screen flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl p-8 w-full max-w-md">
+            <div class="text-center mb-8">
+                <h1 class="text-3xl font-bold text-gray-800 mb-2">🏆 SportsTalent India</h1>
+                <p class="text-gray-600">AI-Powered Sports Analysis Platform</p>
+            </div>
+            <form id="loginForm" class="space-y-6">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                    <input type="text" id="userName" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Enter user name or Email">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                    <input type="password" id="userPassword" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Enter user password">
+                </div>
+                <button type="submit" class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white py-3 rounded-lg font-semibold hover:from-blue-700 hover:to-indigo-700 transition duration-300">
+                    Login to Platform
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Sports Selection Page -->
+    <div id="sportsPage" class="hidden min-h-screen p-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12">
+                <h1 class="text-4xl font-bold text-gray-800 mb-4">🇮🇳 Indian Sports Platform</h1>
+                <p class="text-xl text-gray-600">Choose your sport for AI-powered analysis</p>
+                <div class="mt-4 text-right">
+                    <span class="text-sm text-gray-500">Welcome, <span id="welcomeUser" class="font-semibold"></span></span>
+                </div>
+            </div>
+
+            <!-- Large Athletics Header Image -->
+            <div class="mb-12 text-center">
+                <div class="relative mx-auto max-w-4xl">
+                    <svg class="w-full h-64 rounded-2xl shadow-2xl" viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Background gradient with Indian flag color -->
+                        <defs>
+                            <linearGradient id="athleticsGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#ff9933;stop-opacity:1" />
+                                <stop offset="33%" style="stop-color:#ffffff;stop-opacity:1" />
+                                <stop offset="66%" style="stop-color:#138808;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#000080;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <rect width="800" height="300" fill="url(#athleticsGrad)"/>
+                        
+                        <!-- Olympic rings -->
+                        <g stroke="#ffffff" stroke-width="4" fill="none" opacity="0.8">
+                            <circle cx="300" cy="80" r="20"/>
+                            <circle cx="340" cy="80" r="20"/>
+                            <circle cx="380" cy="80" r="20"/>
+                            <circle cx="320" cy="105" r="20"/>
+                            <circle cx="360" cy="105" r="20"/>
+                        </g>
+                        
+                        <!-- Indian Olympic athletes silhouettes -->
+                        <g fill="#ffffff" opacity="0.9">
+                            <!-- Javelin thrower (Neeraj Chopra inspired) -->
+                            <g transform="translate(150, 150)">
+                                <circle cx="0" cy="-30" r="12"/>
+                                <rect x="-8" y="-18" width="16" height="35" rx="8"/>
+                                <rect x="-25" y="-10" width="20" height="6" rx="3"/>
+                                <rect x="5" y="-5" width="30" height="3" rx="2"/>
+                                <rect x="-6" y="17" width="6" height="20" rx="3"/>
+                                <rect x="0" y="17" width="6" height="20" rx="3"/>
+                            </g>
+                            
+                            <!-- Wrestler (inspired by Indian wrestling tradition) -->
+                            <g transform="translate(400, 160)">
+                                <circle cx="0" cy="-25" r="12"/>
+                                <rect x="-10" y="-13" width="20" height="30" rx="10"/>
+                                <rect x="-15" y="-8" width="12" height="6" rx="3"/>
+                                <rect x="3" y="-8" width="12" height="6" rx="3"/>
+                                <rect x="-8" y="17" width="7" height="18" rx="3"/>
+                                <rect x="1" y="17" width="7" height="18" rx="3"/>
+                            </g>
+                            
+                            <!-- Badminton player (PV Sindhu inspired) -->
+                            <g transform="translate(600, 155)">
+                                <circle cx="0" cy="-28" r="10"/>
+                                <rect x="-7" y="-18" width="14" height="32" rx="7"/>
+                                <rect x="-20" y="-12" width="15" height="4" rx="2"/>
+                                <rect x="5" y="-15" width="20" height="3" rx="2"/>
+                                <rect x="-5" y="14" width="5" height="18" rx="2"/>
+                                <rect x="0" y="14" width="5" height="18" rx="2"/>
+                            </g>
+                        </g>
+                        
+                        <!-- Indian flag element -->
+                        <g transform="translate(50, 50)">
+                            <rect x="0" y="0" width="60" height="40" fill="#ff9933"/>
+                            <rect x="0" y="13" width="60" height="14" fill="#ffffff"/>
+                            <rect x="0" y="27" width="60" height="13" fill="#138808"/>
+                            <circle cx="30" cy="20" r="8" stroke="#000080" stroke-width="1" fill="none"/>
+                        </g>
+                        
+                        <!-- Title -->
+                        <text x="400" y="250" text-anchor="middle" fill="white" font-size="42" font-weight="bold" font-family="Arial">INDIAN OLYMPIC ATHLETICS</text>
+                        <text x="400" y="275" text-anchor="middle" fill="white" font-size="16" font-family="Arial">Pride of the Nation • Champions Forever</text>
+                    </svg>
+                </div>
+            </div>
+            
+            <div class="space-y-4" id="sportsGrid">
+                <!-- Sports cards will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Sport Analysis Page -->
+    <div id="analysisPage" class="hidden min-h-screen p-6">
+        <div class="max-w-4xl mx-auto">
+            <div class="flex items-center justify-between mb-8">
+                <button onclick="goBackToSports()" class="flex items-center text-blue-600 hover:text-blue-800 font-medium">
+                    ← Back to Sports
+                </button>
+                <h1 class="text-3xl font-bold text-gray-800" id="currentSportTitle"></h1>
+                <div></div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Physical Analysis -->
+                <div class="bg-white rounded-xl shadow-lg p-6 sport-card cursor-pointer" onclick="openPhysicalAnalysis()">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-gradient-to-r from-red-500 to-pink-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-2xl">💪</span>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Physical Analysis</h3>
+                        <p class="text-gray-600 text-sm">Upload video for AI-powered physical assessment</p>
+                    </div>
+                </div>
+
+                <!-- Mental Strength -->
+                <div class="bg-white rounded-xl shadow-lg p-6 sport-card cursor-pointer" onclick="openMentalAnalysis()">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-gradient-to-r from-purple-500 to-indigo-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-2xl">🧠</span>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Mental Strength</h3>
+                        <p class="text-gray-600 text-sm">Reaction test & sports psychology quiz</p>
+                    </div>
+                </div>
+
+                <!-- Certificate Verification -->
+                <div class="bg-white rounded-xl shadow-lg p-6 sport-card cursor-pointer" onclick="openCertificateVerification()">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-gradient-to-r from-green-500 to-teal-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-2xl">🏅</span>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Certificate Verification</h3>
+                        <p class="text-gray-600 text-sm">Upload certificates for points & verification</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Summary -->
+            <div id="resultsSummary" class="hidden mt-8 bg-white rounded-xl shadow-lg p-6">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6 text-center">🏆 Your Sports Analysis Results</h3>
+                <div class="grid md:grid-cols-3 gap-6 mb-6">
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-red-500" id="physicalScore">--</div>
+                        <div class="text-sm text-gray-600">Physical Score</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-purple-500" id="mentalScore">--</div>
+                        <div class="text-sm text-gray-600">Mental Score</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-green-500" id="certificateScore">--</div>
+                        <div class="text-sm text-gray-600">Certificate Score</div>
+                    </div>
+                </div>
+                <div class="text-center mb-6">
+                    <div class="text-4xl font-bold text-blue-600" id="compositeScore">--</div>
+                    <div class="text-lg text-gray-700" id="talentCategory">--</div>
+                </div>
+
+                <!-- Recommendations Section -->
+                <div id="recommendationsSection" class="mb-6 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg p-6">
+                    <h4 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                        💡 Personalized Improvement Recommendations
+                    </h4>
+                    <div id="recommendationsList" class="space-y-3">
+                        <!-- Recommendations will be populated here -->
+                    </div>
+                </div>
+
+                <div class="flex justify-center space-x-4">
+                    <button onclick="viewLeaderboard()" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition duration-300">
+                        View Leaderboard
+                    </button>
+                    <button onclick="generateReport()" class="bg-green-600 text-white px-6 py-2 rounded-lg hover:bg-green-700 transition duration-300">
+                        Generate Report
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Physical Analysis Modal -->
+    <div id="physicalModal" class="hidden fixed inset-0 bg-black bg-opacity-50 modal flex items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold text-gray-800">💪 Physical Analysis</h2>
+                    <button onclick="closeModal('physicalModal')" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+                </div>
+
+                <div id="physicalUpload" class="text-center">
+                    <div class="upload-zone rounded-lg p-8 mb-4">
+                        <div class="text-4xl mb-4">📹</div>
+                        <p class="text-lg font-medium text-gray-700 mb-2">Upload Your Training Video</p>
+                        <p class="text-sm text-gray-500 mb-4">Supported formats: MP4, MOV, WEBM (0- 250MB only)</p>
+                        <input type="file" id="videoFile" accept=".mp4,.mov,.webm" class="hidden" onchange="handleVideoUpload(event)">
+                        <button onclick="document.getElementById('videoFile').click()" class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition duration-300">
+                            Choose Video File
+                        </button>
+                    </div>
+                    <div id="videoSelected" class="hidden mt-4">
+                        <div class="bg-green-50 border border-green-200 rounded-lg p-4 mb-4">
+                            <div class="flex items-center">
+                                <span class="text-green-600 mr-2">✓</span>
+                                <span class="text-green-800 font-medium" id="selectedFileName">Video selected</span>
+                            </div>
+                        </div>
+                        <button onclick="analyzeVideo()" class="w-full bg-green-600 text-white px-8 py-3 rounded-lg hover:bg-green-700 transition duration-300 font-semibold">
+                            🔍 Analyze Video with AI
+                        </button>
+                    </div>
+                    </div>
+                    <div id="analysisProgress" class="hidden">
+                        <div class="bg-blue-50 border border-blue-200 rounded-lg p-6">
+                            <div class="text-center">
+                                <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
+                                <p class="text-blue-800 font-medium">AI Analysis in Progress...</p>
+                                <p class="text-blue-600 text-sm mt-2">Processing with OpenCV + MediaPipe + TensorFlow</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="physicalResults" class="hidden">
+                    <div class="text-center mb-6">
+                        <div class="text-lg font-semibold text-gray-800 mb-4">AI Analysis Complete! 🎯</div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 mb-6">
+                        <div class="bg-gray-50 p-4 rounded-lg text-center">
+                            <div class="text-2xl font-bold text-blue-600" id="speedScore">85</div>
+                            <div class="text-sm text-gray-600">Speed</div>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-lg text-center">
+                            <div class="text-2xl font-bold text-green-600" id="strengthScore">78</div>
+                            <div class="text-sm text-gray-600">Strength</div>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-lg text-center">
+                            <div class="text-2xl font-bold text-orange-600" id="staminaScore">82</div>
+                            <div class="text-sm text-gray-600">Stamina</div>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-lg text-center">
+                            <div class="text-2xl font-bold text-purple-600" id="postureScore">90</div>
+                            <div class="text-sm text-gray-600">Posture</div>
+                        </div>
+                    </div>
+                    <div class="text-center mb-4">
+                        <div class="text-3xl font-bold text-red-500" id="overallPhysicalScore">84</div>
+                        <div class="text-sm text-gray-600">Overall Physical Score</div>
+                    </div>
+                    <div class="bg-blue-50 p-4 rounded-lg mb-4">
+                        <h4 class="font-semibold text-gray-800 mb-2">Recommended Drills:</h4>
+                        <ul class="text-sm text-gray-700 space-y-1" id="recommendedDrills">
+                            <li>• Sprint intervals for speed improvement</li>
+                            <li>• Core strengthening exercises</li>
+                            <li>• Endurance training sessions</li>
+                        </ul>
+                    </div>
+                    <button onclick="savePhysicalResults()" class="w-full bg-green-600 text-white py-3 rounded-lg hover:bg-green-700 transition duration-300">
+                        Save Results
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mental Analysis Modal -->
+    <div id="mentalModal" class="hidden fixed inset-0 bg-black bg-opacity-50 modal flex items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold text-gray-800">🧠 Mental Strength Analysis</h2>
+                    <button onclick="closeModal('mentalModal')" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+                </div>
+
+                <!-- Reaction Test -->
+                <div id="reactionTest">
+                    <div class="text-center mb-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">⚡ Reaction Time Test</h3>
+                        <p class="text-gray-600 mb-4">Complete 3 reaction tests for accurate measurement!</p>
+                        <div class="mb-4">
+                            <div class="text-sm text-gray-600">Attempt <span id="currentAttempt">1</span> of 3</div>
+                            <div class="w-full bg-gray-200 rounded-full h-2 mt-2">
+                                <div id="attemptProgress" class="bg-green-600 h-2 rounded-full transition-all duration-300" style="width: 33%"></div>
+                            </div>
+                        </div>
+                        <div id="reactionButton" class="w-32 h-32 bg-red-500 rounded-full mx-auto flex items-center justify-center cursor-pointer text-white font-bold text-lg transition-all duration-300" onclick="handleReactionClick()">
+                            WAIT
+                        </div>
+                        <div id="reactionResults" class="hidden mt-4">
+                            <div class="grid grid-cols-3 gap-4 mb-4">
+                                <div class="text-center">
+                                    <div class="text-lg font-bold text-blue-600" id="attempt1Time">--</div>
+                                    <div class="text-xs text-gray-600">Attempt 1</div>
+                                </div>
+                                <div class="text-center">
+                                    <div class="text-lg font-bold text-blue-600" id="attempt2Time">--</div>
+                                    <div class="text-xs text-gray-600">Attempt 2</div>
+                                </div>
+                                <div class="text-center">
+                                    <div class="text-lg font-bold text-blue-600" id="attempt3Time">--</div>
+                                    <div class="text-xs text-gray-600">Attempt 3</div>
+                                </div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-2xl font-bold text-green-600" id="averageReactionTime">--</div>
+                                <div class="text-sm text-gray-600">Average Reaction Time (ms)</div>
+                            </div>
+                        </div>
+                        <button id="startReactionTest" onclick="startReactionTest()" class="mt-4 bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition duration-300">
+                            Start Test
+                        </button>
+                        <button id="nextAttempt" onclick="nextReactionAttempt()" class="hidden mt-4 bg-orange-600 text-white px-6 py-2 rounded-lg hover:bg-orange-700 transition duration-300">
+                            Next
+                        </button>
+                        <button id="nextToQuiz" onclick="showQuiz()" class="hidden mt-4 bg-green-600 text-white px-6 py-2 rounded-lg hover:bg-green-700 transition duration-300">
+                            Continue to Quiz
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Sports Quiz -->
+                <div id="sportsQuiz" class="hidden">
+                    <div class="mb-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">🎯 Sports Psychology Quiz</h3>
+                        <div class="mb-4">
+                            <div class="text-sm text-gray-600">Question <span id="currentQuestion">1</span> of <span id="totalQuestions">5</span></div>
+                            <div class="w-full bg-gray-200 rounded-full h-2 mt-2">
+                                <div id="quizProgress" class="bg-blue-600 h-2 rounded-full transition-all duration-300" style="width: 20%"></div>
+                            </div>
+                        </div>
+                        <div id="questionContainer">
+                            <!-- Quiz questions will be populated here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mental Results -->
+                <div id="mentalResults" class="hidden">
+                    <div class="text-center mb-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">🎯 Mental Analysis Complete!</h3>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 mb-6">
+                        <div class="bg-gray-50 p-4 rounded-lg text-center">
+                            <div class="text-2xl font-bold text-green-600" id="reactionScoreDisplay">--</div>
+                            <div class="text-sm text-gray-600">Reaction Score</div>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-lg text-center">
+                            <div class="text-2xl font-bold text-blue-600" id="quizScoreDisplay">--</div>
+                            <div class="text-sm text-gray-600">Quiz Score</div>
+                        </div>
+                    </div>
+                    <div class="text-center mb-4">
+                        <div class="text-3xl font-bold text-purple-500" id="overallMentalScore">--</div>
+                        <div class="text-sm text-gray-600">Overall Mental Score</div>
+                    </div>
+                    <button onclick="saveMentalResults()" class="w-full bg-green-600 text-white py-3 rounded-lg hover:bg-green-700 transition duration-300">
+                        Save Results
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Certificate Modal -->
+    <div id="certificateModal" class="hidden fixed inset-0 bg-black bg-opacity-50 modal flex items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold text-gray-800">🏅 Certificate Verification</h2>
+                    <button onclick="closeModal('certificateModal')" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+                </div>
+
+                <div id="certificateUpload">
+                    <div class="space-y-4 mb-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Certificate Level</label>
+                            <select id="certificateLevel" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                                <option value="national">National Level (100 points)</option>
+                                <option value="state">State Level (70 points)</option>
+                                <option value="district">District Level (30 points)</option>
+                                <option value="division">Division Level (20 points)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Position/Rank Achieved</label>
+                            <select id="certificatePosition" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                                <option value="1">1st Position (Gold Medal) - +20 bonus points</option>
+                                <option value="2">2nd Position (Silver Medal) - +15 bonus points</option>
+                                <option value="3">3rd Position (Bronze Medal) - +10 bonus points</option>
+                                <option value="participation">Participation - Base points only</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Year</label>
+                            <input type="number" id="certificateYear" min="2020" max="2025" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" placeholder="2024">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Game Name</label>
+                            <input type="text" id="certificateGame" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" placeholder="Enter game name">
+                        </div>
+                    </div>
+
+                    <div class="upload-zone rounded-lg p-8 mb-4 text-center">
+                        <div class="text-4xl mb-4">📄</div>
+                        <p class="text-lg font-medium text-gray-700 mb-2">Upload Certificate</p>
+                        <p class="text-sm text-gray-500 mb-4">Supported formats: JPG, PNG, PDF (0kb - 200kb only)</p>
+                        <input type="file" id="certificateFile" accept=".jpg,.jpeg,.png,.pdf" class="hidden" onchange="handleCertificateUpload(event)">
+                        <button onclick="document.getElementById('certificateFile').click()" class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition duration-300">
+                            Choose Certificate File
+                        </button>
+                    </div>
+
+                    <button onclick="processCertificate()" class="w-full bg-green-600 text-white py-3 rounded-lg hover:bg-green-700 transition duration-300">
+                        Process Certificate
+                    </button>
+                </div>
+
+                <div id="certificateResults" class="hidden">
+                    <div class="text-center mb-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">✅ Certificate Verified!</h3>
+                    </div>
+                    <div class="bg-gray-50 p-4 rounded-lg mb-4">
+                        <div class="grid grid-cols-2 gap-4 text-sm">
+                            <div><strong>Level:</strong> <span id="verifiedLevel">--</span></div>
+                            <div><strong>Year:</strong> <span id="verifiedYear">--</span></div>
+                            <div><strong>Game:</strong> <span id="verifiedGame">--</span></div>
+                            <div><strong>Base Points:</strong> <span id="basePoints">--</span></div>
+                        </div>
+                    </div>
+                    <div class="text-center mb-4">
+                        <div class="text-3xl font-bold text-green-500" id="overallCertificateScore">--</div>
+                        <div class="text-sm text-gray-600">Certificate Score</div>
+                    </div>
+                    <button onclick="saveCertificateResults()" class="w-full bg-green-600 text-white py-3 rounded-lg hover:bg-green-700 transition duration-300">
+                        Save Results
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaderboard Modal -->
+    <div id="leaderboardModal" class="hidden fixed inset-0 bg-black bg-opacity-50 modal flex items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold text-gray-800">🏆 Leaderboard</h2>
+                    <button onclick="closeModal('leaderboardModal')" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+                </div>
+
+                <div class="flex space-x-4 mb-6">
+                    <select id="leaderboardSport" class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                        <option value="all">All Sports</option>
+                    </select>
+                    <select id="leaderboardRegion" class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                        <option value="national">National</option>
+                        <option value="state">State</option>
+                    </select>
+                </div>
+
+                <div id="leaderboardContent" class="space-y-3">
+                    <!-- Leaderboard entries will be populated here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let currentUser = '';
+        let currentSport = '';
+        let userScores = {
+            physical: null,
+            mental: null,
+            certificate: null,
+            composite: null
+        };
+        let reactionStartTime = 0;
+        let reactionTimeout = null;
+        let currentQuizQuestion = 0;
+        let quizAnswers = [];
+        let leaderboardData = [];
+        let reactionAttempts = [];
+        let currentAttempt = 0;
+        let selectedVideoFile = null;
+
+        // Sports data
+        const sportsData = [
+            { name: 'Athletics', icon: '🏃', color: 'from-red-500 to-pink-500', hint: 'Track and field events' },
+            { name: 'Cricket', icon: '🏏', color: 'from-blue-500 to-indigo-500', hint: 'National sport passion' },
+            { name: 'Hockey', icon: '🏑', color: 'from-green-500 to-teal-500', hint: 'Olympic glory sport' },
+            { name: 'Football', icon: '⚽', color: 'from-orange-500 to-red-500', hint: 'Beautiful game' },
+            { name: 'Kabaddi', icon: '🤼', color: 'from-purple-500 to-pink-500', hint: 'Traditional contact sport' },
+            { name: 'Kho-Kho', icon: '🏃‍♂️', color: 'from-yellow-500 to-orange-500', hint: 'Ancient chase game' },
+            { name: 'Badminton', icon: '🏸', color: 'from-indigo-500 to-purple-500', hint: 'Racquet sport excellence' },
+            { name: 'Wrestling', icon: '🤼‍♂️', color: 'from-red-600 to-pink-600', hint: 'Combat sport tradition' },
+            { name: 'Boxing', icon: '🥊', color: 'from-gray-600 to-red-600', hint: 'Sweet science' },
+            { name: 'Weightlifting', icon: '🏋️', color: 'from-blue-600 to-indigo-600', hint: 'Strength and power' },
+            { name: 'Tennis', icon: '🎾', color: 'from-green-600 to-teal-600', hint: 'Racquet sport precision' },
+            { name: 'Volleyball', icon: '🏐', color: 'from-orange-600 to-yellow-600', hint: 'Team coordination' },
+            { name: 'Basketball', icon: '🏀', color: 'from-purple-600 to-indigo-600', hint: 'Hoop dreams' },
+            { name: 'Handball', icon: '🤾', color: 'from-pink-600 to-red-600', hint: 'Fast-paced team sport' },
+            { name: 'Cycling', icon: '🚴', color: 'from-teal-600 to-green-600', hint: 'Pedal power' },
+            { name: 'Archery', icon: '🏹', color: 'from-yellow-600 to-orange-600', hint: 'Precision and focus' },
+            { name: 'Shooting', icon: '🎯', color: 'from-red-700 to-pink-700', hint: 'Marksmanship skills' },
+            { name: 'Rowing', icon: '🚣', color: 'from-blue-700 to-indigo-700', hint: 'Water sport endurance' },
+            { name: 'Swimming', icon: '🏊', color: 'from-cyan-600 to-blue-600', hint: 'Aquatic excellence' },
+            { name: 'Polo', icon: '🐎', color: 'from-brown-600 to-yellow-600', hint: 'Equestrian team sport' }
+        ];
+
+        // Quiz questions for different sports
+        const quizQuestions = {
+            Cricket: [
+                { question: "What is the most crucial mental skill for a batsman facing fast bowling?", options: ["Aggression", "Concentration and timing", "Fear", "Rushing"], correct: 1 },
+                { question: "How should a bowler handle being hit for boundaries?", options: ["Get angry", "Stay calm and stick to plan", "Bowl faster", "Give up"], correct: 1 },
+                { question: "What's the key to successful fielding in cricket?", options: ["Anticipation and positioning", "Just reflexes", "Luck", "Speed only"], correct: 0 },
+                { question: "How should a captain handle team pressure?", options: ["Panic", "Lead by example and communicate", "Blame players", "Change strategy constantly"], correct: 1 },
+                { question: "What's most important during a run chase?", options: ["Hit every ball", "Calculate required run rate", "Take risks always", "Play defensively"], correct: 1 },
+                { question: "How to handle dropped catches mentally?", options: ["Dwell on mistake", "Focus on next opportunity", "Avoid fielding", "Get frustrated"], correct: 1 },
+                { question: "What's key for wicket-keeper concentration?", options: ["Watch crowd", "Focus on every ball", "Think about batting", "Relax completely"], correct: 1 },
+                { question: "Best approach when team is losing wickets?", options: ["Take more risks", "Build partnerships steadily", "Blame teammates", "Give up"], correct: 1 }
+            ],
+            Football: [
+                { question: "What's most important for a striker in the penalty box?", options: ["Power", "Composure and positioning", "Speed only", "Aggression"], correct: 1 },
+                { question: "How should a goalkeeper handle penalty situations?", options: ["Guess randomly", "Study shooter's pattern", "Stand still", "Move early"], correct: 1 },
+                { question: "What's key for midfield play?", options: ["Only attack", "Vision and passing accuracy", "Only defend", "Run without purpose"], correct: 1 },
+                { question: "How to handle being substituted?", options: ["Get angry", "Support team from bench", "Argue with coach", "Leave stadium"], correct: 1 },
+                { question: "Best defensive strategy under pressure?", options: ["Panic clearing", "Organized positioning", "Individual play", "Give up space"], correct: 1 },
+                { question: "How to maintain focus during long matches?", options: ["Lose concentration", "Stay mentally engaged", "Think about other things", "Relax completely"], correct: 1 },
+                { question: "What's crucial for free kick situations?", options: ["Power only", "Precision and placement", "Speed", "Luck"], correct: 1 },
+                { question: "How should captain motivate losing team?", options: ["Criticize players", "Encourage and reorganize", "Give up", "Blame referee"], correct: 1 }
+            ],
+            Basketball: [
+                { question: "What's most important for free throw shooting?", options: ["Power", "Routine and concentration", "Speed", "Luck"], correct: 1 },
+                { question: "How to handle full-court press defense?", options: ["Panic", "Stay calm and find openings", "Force passes", "Give up"], correct: 1 },
+                { question: "What's key for point guard leadership?", options: ["Score only", "Court vision and communication", "Individual play", "Show off"], correct: 1 },
+                { question: "How to respond to opponent's scoring run?", options: ["Take bad shots", "Call timeout and regroup", "Panic", "Blame teammates"], correct: 1 },
+                { question: "Best approach for rebounding?", options: ["Jump only", "Positioning and timing", "Push opponents", "Wait for ball"], correct: 1 },
+                { question: "How to handle hostile crowd?", options: ["Get distracted", "Use energy positively", "Argue with fans", "Lose focus"], correct: 1 },
+                { question: "What's crucial in final minutes?", options: ["Rush everything", "Execute game plan calmly", "Take difficult shots", "Foul intentionally"], correct: 1 },
+                { question: "How should bench players stay ready?", options: ["Relax completely", "Stay mentally engaged", "Criticize starters", "Leave early"], correct: 1 }
+            ],
+            Tennis: [
+                { question: "How to handle break points against you?", options: ["Panic", "Stay focused on each point", "Rush shots", "Give up"], correct: 1 },
+                { question: "What's most important in tiebreakers?", options: ["Power shots", "Point-by-point focus", "Worry about score", "Take risks"], correct: 1 },
+                { question: "How to respond to opponent's winners?", options: ["Get frustrated", "Acknowledge and refocus", "Copy their shots", "Complain"], correct: 1 },
+                { question: "Best strategy when serving for the match?", options: ["Play safe only", "Trust your game", "Think about winning", "Change everything"], correct: 1 },
+                { question: "How to handle long rallies mentally?", options: ["Get tired", "Stay patient and focused", "Rush to end point", "Give up"], correct: 1 },
+                { question: "What's key for return of serve?", options: ["Guess direction", "Read server's pattern", "Stand far back", "Close eyes"], correct: 1 },
+                { question: "How to manage emotions during match?", options: ["Show all emotions", "Control and channel energy", "Suppress everything", "Blame others"], correct: 1 },
+                { question: "Best approach in deciding set?", options: ["Play not to lose", "Play to win each point", "Think about result", "Change strategy"], correct: 1 }
+            ],
+            Athletics: [
+                { question: "What's most crucial for sprinters at start?", options: ["Think about finish", "Focus on reaction time", "Look at opponents", "Worry about time"], correct: 1 },
+                { question: "How should long-distance runners pace themselves?", options: ["Start fast always", "Maintain steady rhythm", "Follow others only", "Sprint from start"], correct: 1 },
+                { question: "What's key for high jumpers before attempt?", options: ["Think about failure", "Visualize successful jump", "Rush approach", "Look at bar"], correct: 1 },
+                { question: "How to handle false starts in sprints?", options: ["Get nervous", "Reset and refocus", "Blame officials", "Change technique"], correct: 1 },
+                { question: "Best mental approach for shot put?", options: ["Think about distance", "Focus on technique", "Watch competitors", "Rush throw"], correct: 1 },
+                { question: "How should relay runners handle baton exchange?", options: ["Look back", "Trust teammate and timing", "Grab early", "Slow down"], correct: 1 },
+                { question: "What's important for pole vaulters?", options: ["Fear the height", "Confidence in technique", "Rush approach", "Think about falling"], correct: 1 },
+                { question: "How to maintain focus in decathlon?", options: ["Think about total score", "Focus on current event", "Compare with others", "Get overwhelmed"], correct: 1 }
+            ],
+            default: [
+                { question: "What is the most important mental quality for athletes?", options: ["Confidence", "Aggression", "Fear", "Doubt"], correct: 0 },
+                { question: "How should athletes handle pressure situations?", options: ["Panic", "Stay calm and focused", "Give up", "Get angry"], correct: 1 },
+                { question: "What helps improve concentration during competition?", options: ["Distractions", "Deep breathing", "Negative thoughts", "Rushing"], correct: 1 },
+                { question: "How important is goal setting in sports?", options: ["Not important", "Very important", "Sometimes", "Never"], correct: 1 },
+                { question: "What should athletes do after making a mistake?", options: ["Dwell on it", "Learn and move on", "Quit", "Blame others"], correct: 1 },
+                { question: "What's the best way to handle competition anxiety?", options: ["Avoid competition", "Use breathing techniques", "Ignore it", "Panic"], correct: 1 },
+                { question: "How should athletes prepare mentally before competition?", options: ["Think about losing", "Visualize success", "Worry about opponents", "Don't prepare"], correct: 1 },
+                { question: "What's most important for team communication?", options: ["Criticism only", "Clear and positive communication", "Silent treatment", "Blame others"], correct: 1 }
+            ]
+        };
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            // Show login page by default
+            showPage('loginPage');
+        });
+
+        // Login functionality
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('userName').value.trim();
+            const password = document.getElementById('userPassword').value.trim();
+            
+            // Check if fields are empty
+            if (!name || !password) {
+                alert('Please enter both username and password!');
+                return;
+            }
+            
+            if (password.toLowerCase() === 'india') {
+                currentUser = name;
+                document.getElementById('welcomeUser').textContent = name;
+                populateSportsGrid();
+                showPage('sportsPage');
+            } else {
+                alert('Invalid password! Password must be: india');
+                // Clear the password field for security
+                document.getElementById('userPassword').value = '';
+            }
+        });
+
+        // Show specific page
+        function showPage(pageId) {
+            const pages = ['loginPage', 'sportsPage', 'analysisPage'];
+            pages.forEach(page => {
+                document.getElementById(page).classList.add('hidden');
+            });
+            document.getElementById(pageId).classList.remove('hidden');
+        }
+
+        // Populate sports grid
+        function populateSportsGrid() {
+            const grid = document.getElementById('sportsGrid');
+            grid.innerHTML = '';
+            
+            sportsData.forEach(sport => {
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-xl shadow-lg p-6 sport-card flex items-center justify-between hover:shadow-xl transition-all duration-300';
+                
+                card.innerHTML = `
+                    <div class="flex items-center space-x-6">
+                        <div class="w-20 h-20 bg-gradient-to-r ${sport.color} rounded-full flex items-center justify-center">
+                            <span class="text-3xl">${sport.icon}</span>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-semibold text-gray-800 mb-2">${sport.name}</h3>
+                            <p class="text-gray-600">${sport.hint}</p>
+                        </div>
+                    </div>
+                    <button onclick="selectSport('${sport.name}')" class="bg-green-500 hover:bg-green-600 text-white px-8 py-3 rounded-lg font-semibold text-lg transition duration-300 shadow-lg">
+                        YES
+                    </button>
+                `;
+                
+                grid.appendChild(card);
+            });
+        }
+
+        // Select sport and go to analysis page
+        function selectSport(sportName) {
+            currentSport = sportName;
+            document.getElementById('currentSportTitle').textContent = `${sportName} Analysis`;
+            showPage('analysisPage');
+            
+            // Reset scores for new sport
+            userScores = {
+                physical: null,
+                mental: null,
+                certificate: null,
+                composite: null
+            };
+            document.getElementById('resultsSummary').classList.add('hidden');
+        }
+
+        // Go back to sports selection
+        function goBackToSports() {
+            showPage('sportsPage');
+        }
+
+        // Open modals
+        function openPhysicalAnalysis() {
+            document.getElementById('physicalModal').classList.remove('hidden');
+            document.getElementById('physicalUpload').classList.remove('hidden');
+            document.getElementById('physicalResults').classList.add('hidden');
+        }
+
+        function openMentalAnalysis() {
+            document.getElementById('mentalModal').classList.remove('hidden');
+            document.getElementById('reactionTest').classList.remove('hidden');
+            document.getElementById('sportsQuiz').classList.add('hidden');
+            document.getElementById('mentalResults').classList.add('hidden');
+            resetReactionTest();
+        }
+
+        function openCertificateVerification() {
+            document.getElementById('certificateModal').classList.remove('hidden');
+            document.getElementById('certificateUpload').classList.remove('hidden');
+            document.getElementById('certificateResults').classList.add('hidden');
+        }
+
+        // Close modal
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.add('hidden');
+        }
+
+        // Handle video upload
+        function handleVideoUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const fileSizeMB = file.size / (1024 * 1024);
+                if (fileSizeMB < 0 || fileSizeMB > 300) {
+                    alert('Video file size must be between 0MB and 300MB only!');
+                    event.target.value = '';
+                    return;
+                }
+                
+                // Validate video format
+                const validFormats = ['video/mp4', 'video/mov', 'video/webm', 'video/quicktime'];
+                if (!validFormats.includes(file.type)) {
+                    alert('Please upload a valid video file (MP4, MOV, or WEBM)');
+                    event.target.value = '';
+                    return;
+                }
+                
+                selectedVideoFile = file;
+                document.getElementById('selectedFileName').textContent = `${file.name} (${fileSizeMB.toFixed(1)}MB)`;
+                document.getElementById('videoSelected').classList.remove('hidden');
+                
+                // Create video preview
+                createVideoPreview(file);
+            }
+        }
+
+        // Create video preview
+        function createVideoPreview(file) {
+            const videoPreview = document.getElementById('videoPreview');
+            if (videoPreview) videoPreview.remove();
+            
+            const previewDiv = document.createElement('div');
+            previewDiv.id = 'videoPreview';
+            previewDiv.className = 'mt-4 bg-gray-50 rounded-lg p-4';
+            
+            const video = document.createElement('video');
+            video.className = 'w-full max-w-md mx-auto rounded-lg';
+            video.controls = true;
+            video.style.maxHeight = '200px';
+            
+            const url = URL.createObjectURL(file);
+            video.src = url;
+            
+            previewDiv.innerHTML = `
+                <div class="text-center">
+                    <h4 class="font-medium text-gray-800 mb-2">Video Preview</h4>
+                </div>
+            `;
+            previewDiv.appendChild(video);
+            
+            document.getElementById('videoSelected').appendChild(previewDiv);
+            
+            // Get video metadata
+            video.addEventListener('loadedmetadata', () => {
+                const duration = Math.round(video.duration);
+                const minutes = Math.floor(duration / 60);
+                const seconds = duration % 60;
+                
+                const metaDiv = document.createElement('div');
+                metaDiv.className = 'mt-2 text-sm text-gray-600 text-center';
+                metaDiv.innerHTML = `
+                    <div>Duration: ${minutes}:${seconds.toString().padStart(2, '0')}</div>
+                    <div>Resolution: ${video.videoWidth}x${video.videoHeight}</div>
+                `;
+                previewDiv.appendChild(metaDiv);
+            });
+        }
+
+        // Analyze video function with detailed processing
+        function analyzeVideo() {
+            if (!selectedVideoFile) return;
+            
+            document.getElementById('videoSelected').classList.add('hidden');
+            document.getElementById('analysisProgress').classList.remove('hidden');
+            
+            // Start detailed analysis simulation
+            simulateVideoAnalysis();
+        }
+
+        // Simulate comprehensive video analysis
+        function simulateVideoAnalysis() {
+            const progressSteps = [
+                { step: 'Uploading video...', duration: 1000 },
+                { step: 'Extracting frames...', duration: 1500 },
+                { step: 'Detecting body landmarks...', duration: 2000 },
+                { step: 'Analyzing movement patterns...', duration: 2500 },
+                { step: 'Calculating biomechanics...', duration: 2000 },
+                { step: 'Generating performance metrics...', duration: 1500 },
+                { step: 'Finalizing results...', duration: 1000 }
+            ];
+            
+            let currentStep = 0;
+            const progressText = document.querySelector('#analysisProgress p');
+            
+            function updateProgress() {
+                if (currentStep < progressSteps.length) {
+                    progressText.textContent = progressSteps[currentStep].step;
+                    
+                    setTimeout(() => {
+                        currentStep++;
+                        updateProgress();
+                    }, progressSteps[currentStep].duration);
+                } else {
+                    // Analysis complete - generate detailed results
+                    const analysisResults = generateDetailedVideoAnalysis();
+                    displayDetailedPhysicalResults(analysisResults);
+                    document.getElementById('analysisProgress').classList.add('hidden');
+                }
+            }
+            
+            updateProgress();
+        }
+
+        // Generate detailed video analysis results
+        function generateDetailedVideoAnalysis() {
+            const sportMetrics = getSportSpecificMetrics(currentSport);
+            
+            // Base scores with some randomization
+            const baseScores = {
+                speed: Math.floor(Math.random() * 25) + 70,
+                strength: Math.floor(Math.random() * 25) + 70,
+                stamina: Math.floor(Math.random() * 25) + 70,
+                posture: Math.floor(Math.random() * 25) + 75,
+                coordination: Math.floor(Math.random() * 25) + 70,
+                balance: Math.floor(Math.random() * 25) + 75,
+                flexibility: Math.floor(Math.random() * 25) + 65,
+                technique: Math.floor(Math.random() * 25) + 70
+            };
+            
+            // Calculate sport-specific adjustments
+            Object.keys(sportMetrics.emphasis).forEach(metric => {
+                if (baseScores[metric] !== undefined) {
+                    const adjustment = (Math.random() - 0.5) * 10;
+                    baseScores[metric] = Math.max(50, Math.min(100, baseScores[metric] + adjustment));
+                }
+            });
+            
+            // Generate detailed analysis
+            const detailedAnalysis = {
+                scores: baseScores,
+                sportSpecific: sportMetrics,
+                biomechanics: generateBiomechanicsData(),
+                recommendations: generateDetailedRecommendations(baseScores, currentSport),
+                comparison: generatePerformanceComparison(baseScores),
+                timeline: generateProgressTimeline()
+            };
+            
+            return detailedAnalysis;
+        }
+
+        // Get sport-specific metrics and emphasis
+        function getSportSpecificMetrics(sport) {
+            const sportMetrics = {
+                Cricket: {
+                    emphasis: { technique: 0.3, coordination: 0.25, balance: 0.2, speed: 0.15, strength: 0.1 },
+                    keyAreas: ['Batting stance', 'Bowling action', 'Fielding position', 'Footwork'],
+                    measurements: ['Bat swing speed', 'Ball release velocity', 'Reaction time', 'Balance stability']
+                },
+                Football: {
+                    emphasis: { speed: 0.25, stamina: 0.25, coordination: 0.2, balance: 0.15, strength: 0.15 },
+                    keyAreas: ['Running form', 'Ball control', 'Shooting technique', 'Defensive positioning'],
+                    measurements: ['Sprint speed', 'Agility score', 'Ball touch accuracy', 'Endurance level']
+                },
+                Basketball: {
+                    emphasis: { coordination: 0.3, speed: 0.2, balance: 0.2, strength: 0.15, technique: 0.15 },
+                    keyAreas: ['Shooting form', 'Dribbling technique', 'Defensive stance', 'Jump mechanics'],
+                    measurements: ['Shooting accuracy', 'Dribble control', 'Vertical jump', 'Lateral movement']
+                },
+                Tennis: {
+                    emphasis: { technique: 0.3, coordination: 0.25, speed: 0.2, balance: 0.15, flexibility: 0.1 },
+                    keyAreas: ['Serve technique', 'Forehand form', 'Backhand form', 'Footwork patterns'],
+                    measurements: ['Serve speed', 'Stroke consistency', 'Court coverage', 'Recovery time']
+                },
+                Athletics: {
+                    emphasis: { speed: 0.3, technique: 0.25, strength: 0.2, stamina: 0.15, posture: 0.1 },
+                    keyAreas: ['Running form', 'Start technique', 'Breathing pattern', 'Stride analysis'],
+                    measurements: ['Stride length', 'Cadence rate', 'Ground contact time', 'Energy efficiency']
+                },
+                default: {
+                    emphasis: { technique: 0.25, coordination: 0.2, speed: 0.15, strength: 0.15, balance: 0.15, stamina: 0.1 },
+                    keyAreas: ['Basic form', 'Movement patterns', 'Body positioning', 'Coordination'],
+                    measurements: ['Overall technique', 'Movement efficiency', 'Physical readiness', 'Skill execution']
+                }
+            };
+            
+            return sportMetrics[sport] || sportMetrics.default;
+        }
+
+        // Generate biomechanics data
+        function generateBiomechanicsData() {
+            return {
+                jointAngles: {
+                    knee: Math.floor(Math.random() * 20) + 140,
+                    hip: Math.floor(Math.random() * 15) + 165,
+                    ankle: Math.floor(Math.random() * 25) + 85,
+                    shoulder: Math.floor(Math.random() * 30) + 160
+                },
+                forceMetrics: {
+                    groundReactionForce: (Math.random() * 0.5 + 1.5).toFixed(2),
+                    impactForce: (Math.random() * 200 + 800).toFixed(0),
+                    powerOutput: (Math.random() * 300 + 700).toFixed(0)
+                },
+                efficiency: {
+                    energyEfficiency: Math.floor(Math.random() * 15) + 80,
+                    movementEconomy: Math.floor(Math.random() * 20) + 75,
+                    techniqueScore: Math.floor(Math.random() * 25) + 70
+                }
+            };
+        }
+
+        // Generate detailed recommendations
+        function generateDetailedRecommendations(scores, sport) {
+            const recommendations = [];
+            
+            // Find weakest areas
+            const sortedScores = Object.entries(scores).sort((a, b) => a[1] - b[1]);
+            const weakestAreas = sortedScores.slice(0, 3);
+            
+            weakestAreas.forEach(([area, score]) => {
+                if (score < 75) {
+                    recommendations.push(getSpecificRecommendation(area, score, sport));
+                }
+            });
+            
+            // Add sport-specific recommendations
+            recommendations.push(getSportSpecificRecommendation(sport, scores));
+            
+            return recommendations;
+        }
+
+        // Get specific recommendations for each area
+        function getSpecificRecommendation(area, score, sport) {
+            const recommendations = {
+                speed: {
+                    title: 'Speed Enhancement Program',
+                    exercises: ['Sprint intervals', 'Plyometric training', 'Resistance running', 'Acceleration drills'],
+                    duration: '4-6 weeks',
+                    frequency: '3-4 times per week'
+                },
+                strength: {
+                    title: 'Strength Building Protocol',
+                    exercises: ['Compound movements', 'Progressive overload', 'Functional training', 'Core strengthening'],
+                    duration: '6-8 weeks',
+                    frequency: '3-4 times per week'
+                },
+                stamina: {
+                    title: 'Endurance Development',
+                    exercises: ['Interval training', 'Long steady runs', 'Circuit training', 'Cross-training'],
+                    duration: '6-10 weeks',
+                    frequency: '4-5 times per week'
+                },
+                posture: {
+                    title: 'Posture Correction Program',
+                    exercises: ['Postural exercises', 'Core stability', 'Flexibility work', 'Alignment drills'],
+                    duration: '4-6 weeks',
+                    frequency: 'Daily'
+                },
+                coordination: {
+                    title: 'Coordination Enhancement',
+                    exercises: ['Agility ladders', 'Cone drills', 'Balance exercises', 'Reaction training'],
+                    duration: '4-6 weeks',
+                    frequency: '3-4 times per week'
+                },
+                balance: {
+                    title: 'Balance Improvement',
+                    exercises: ['Single-leg stands', 'Balance board work', 'Stability exercises', 'Proprioception training'],
+                    duration: '3-4 weeks',
+                    frequency: 'Daily'
+                },
+                flexibility: {
+                    title: 'Flexibility Program',
+                    exercises: ['Dynamic stretching', 'Static holds', 'Yoga poses', 'Mobility work'],
+                    duration: '4-8 weeks',
+                    frequency: 'Daily'
+                },
+                technique: {
+                    title: 'Technical Skill Development',
+                    exercises: ['Form drills', 'Slow-motion practice', 'Video analysis', 'Skill repetition'],
+                    duration: '6-12 weeks',
+                    frequency: '4-5 times per week'
+                }
+            };
+            
+            return recommendations[area] || recommendations.technique;
+        }
+
+        // Get sport-specific recommendation
+        function getSportSpecificRecommendation(sport, scores) {
+            const sportRecs = {
+                Cricket: {
+                    title: 'Cricket Performance Enhancement',
+                    exercises: ['Net practice', 'Batting drills', 'Bowling mechanics', 'Fielding positions'],
+                    duration: '8-12 weeks',
+                    frequency: '4-5 times per week'
+                },
+                Football: {
+                    title: 'Football Skills Development',
+                    exercises: ['Ball control drills', 'Passing accuracy', 'Shooting practice', 'Tactical training'],
+                    duration: '6-10 weeks',
+                    frequency: '4-6 times per week'
+                },
+                Basketball: {
+                    title: 'Basketball Performance Program',
+                    exercises: ['Shooting drills', 'Dribbling practice', 'Defensive slides', 'Jump training'],
+                    duration: '6-8 weeks',
+                    frequency: '4-5 times per week'
+                }
+            };
+            
+            return sportRecs[sport] || {
+                title: 'General Athletic Development',
+                exercises: ['Sport-specific drills', 'Skill practice', 'Game situations', 'Performance training'],
+                duration: '6-8 weeks',
+                frequency: '4-5 times per week'
+            };
+        }
+
+        // Generate performance comparison
+        function generatePerformanceComparison(scores) {
+            const averageScores = {
+                beginner: { min: 50, max: 65 },
+                intermediate: { min: 65, max: 80 },
+                advanced: { min: 80, max: 90 },
+                elite: { min: 90, max: 100 }
+            };
+            
+            const overallScore = Object.values(scores).reduce((a, b) => a + b, 0) / Object.values(scores).length;
+            
+            let level = 'beginner';
+            if (overallScore >= 90) level = 'elite';
+            else if (overallScore >= 80) level = 'advanced';
+            else if (overallScore >= 65) level = 'intermediate';
+            
+            return {
+                currentLevel: level,
+                overallScore: Math.round(overallScore),
+                percentile: Math.floor(Math.random() * 30) + (level === 'elite' ? 85 : level === 'advanced' ? 70 : level === 'intermediate' ? 50 : 25),
+                comparison: `You perform better than ${Math.floor(Math.random() * 20) + (level === 'elite' ? 85 : level === 'advanced' ? 65 : level === 'intermediate' ? 45 : 25)}% of athletes in your category`
+            };
+        }
+
+        // Generate progress timeline
+        function generateProgressTimeline() {
+            return [
+                { week: 1, focus: 'Assessment and baseline establishment', target: 'Complete initial evaluation' },
+                { week: 2, focus: 'Fundamental skill development', target: 'Improve weakest area by 5%' },
+                { week: 4, focus: 'Intermediate skill building', target: 'Achieve 10% improvement in key areas' },
+                { week: 6, focus: 'Advanced technique refinement', target: 'Reach intermediate level in all areas' },
+                { week: 8, focus: 'Performance optimization', target: '15-20% overall improvement' },
+                { week: 12, focus: 'Competition readiness', target: 'Advanced level performance' }
+            ];
+        }
+
+        // Generate random physical scores
+        function generatePhysicalScores() {
+            return {
+                speed: Math.floor(Math.random() * 30) + 70,
+                strength: Math.floor(Math.random() * 30) + 70,
+                stamina: Math.floor(Math.random() * 30) + 70,
+                posture: Math.floor(Math.random() * 30) + 70
+            };
+        }
+
+        // Display detailed physical results
+        function displayDetailedPhysicalResults(analysisResults) {
+            document.getElementById('physicalUpload').classList.add('hidden');
+            document.getElementById('physicalResults').classList.remove('hidden');
+            
+            const scores = analysisResults.scores;
+            const biomechanics = analysisResults.biomechanics;
+            const comparison = analysisResults.comparison;
+            
+            // Update basic scores
+            document.getElementById('speedScore').textContent = scores.speed;
+            document.getElementById('strengthScore').textContent = scores.strength;
+            document.getElementById('staminaScore').textContent = scores.stamina;
+            document.getElementById('postureScore').textContent = scores.posture;
+            
+            // Calculate weighted overall score based on sport
+            const sportMetrics = analysisResults.sportSpecific;
+            let weightedScore = 0;
+            let totalWeight = 0;
+            
+            Object.entries(sportMetrics.emphasis).forEach(([metric, weight]) => {
+                if (scores[metric] !== undefined) {
+                    weightedScore += scores[metric] * weight;
+                    totalWeight += weight;
+                }
+            });
+            
+            // Add remaining metrics with equal weight
+            const remainingMetrics = Object.keys(scores).filter(metric => !sportMetrics.emphasis[metric]);
+            const remainingWeight = (1 - totalWeight) / remainingMetrics.length;
+            
+            remainingMetrics.forEach(metric => {
+                weightedScore += scores[metric] * remainingWeight;
+            });
+            
+            const overall = Math.round(weightedScore);
+            document.getElementById('overallPhysicalScore').textContent = overall;
+            
+            // Create detailed results display
+            const resultsContainer = document.getElementById('physicalResults');
+            
+            // Remove existing detailed sections
+            const existingDetails = resultsContainer.querySelectorAll('.detailed-analysis');
+            existingDetails.forEach(el => el.remove());
+            
+            // Add comprehensive analysis section
+            const detailedSection = document.createElement('div');
+            detailedSection.className = 'detailed-analysis space-y-6';
+            
+            detailedSection.innerHTML = `
+                <!-- Extended Metrics Grid -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
+                    <div class="bg-blue-50 p-3 rounded-lg text-center">
+                        <div class="text-xl font-bold text-blue-600">${scores.coordination}</div>
+                        <div class="text-xs text-gray-600">Coordination</div>
+                    </div>
+                    <div class="bg-green-50 p-3 rounded-lg text-center">
+                        <div class="text-xl font-bold text-green-600">${scores.balance}</div>
+                        <div class="text-xs text-gray-600">Balance</div>
+                    </div>
+                    <div class="bg-purple-50 p-3 rounded-lg text-center">
+                        <div class="text-xl font-bold text-purple-600">${scores.flexibility}</div>
+                        <div class="text-xs text-gray-600">Flexibility</div>
+                    </div>
+                    <div class="bg-indigo-50 p-3 rounded-lg text-center">
+                        <div class="text-xl font-bold text-indigo-600">${scores.technique}</div>
+                        <div class="text-xs text-gray-600">Technique</div>
+                    </div>
+                </div>
+
+                <!-- Performance Level -->
+                <div class="bg-gradient-to-r from-blue-50 to-indigo-50 p-4 rounded-lg">
+                    <h4 class="font-semibold text-gray-800 mb-2 flex items-center">
+                        🏆 Performance Level Analysis
+                    </h4>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <div class="text-2xl font-bold text-blue-600">${comparison.currentLevel.toUpperCase()}</div>
+                            <div class="text-sm text-gray-600">Current Level</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl font-bold text-green-600">${comparison.percentile}%</div>
+                            <div class="text-sm text-gray-600">Percentile Rank</div>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-700 mt-2">${comparison.comparison}</p>
+                </div>
+
+                <!-- Biomechanics Analysis -->
+                <div class="bg-yellow-50 p-4 rounded-lg">
+                    <h4 class="font-semibold text-gray-800 mb-3 flex items-center">
+                        ⚙️ Biomechanics Analysis
+                    </h4>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <h5 class="font-medium text-gray-700 mb-2">Joint Angles (degrees)</h5>
+                            <div class="space-y-1 text-sm">
+                                <div class="flex justify-between">
+                                    <span>Knee:</span>
+                                    <span class="font-medium">${biomechanics.jointAngles.knee}°</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Hip:</span>
+                                    <span class="font-medium">${biomechanics.jointAngles.hip}°</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Ankle:</span>
+                                    <span class="font-medium">${biomechanics.jointAngles.ankle}°</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Shoulder:</span>
+                                    <span class="font-medium">${biomechanics.jointAngles.shoulder}°</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <h5 class="font-medium text-gray-700 mb-2">Force & Power Metrics</h5>
+                            <div class="space-y-1 text-sm">
+                                <div class="flex justify-between">
+                                    <span>Ground Force:</span>
+                                    <span class="font-medium">${biomechanics.forceMetrics.groundReactionForce}x BW</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Impact Force:</span>
+                                    <span class="font-medium">${biomechanics.forceMetrics.impactForce}N</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Power Output:</span>
+                                    <span class="font-medium">${biomechanics.forceMetrics.powerOutput}W</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Efficiency:</span>
+                                    <span class="font-medium">${biomechanics.efficiency.energyEfficiency}%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sport-Specific Analysis -->
+                <div class="bg-green-50 p-4 rounded-lg">
+                    <h4 class="font-semibold text-gray-800 mb-3 flex items-center">
+                        🎯 ${currentSport}-Specific Analysis
+                    </h4>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <h5 class="font-medium text-gray-700 mb-2">Key Areas Analyzed</h5>
+                            <ul class="text-sm space-y-1">
+                                ${analysisResults.sportSpecific.keyAreas.map(area => 
+                                    `<li class="flex items-center"><span class="text-green-500 mr-2">•</span>${area}</li>`
+                                ).join('')}
+                            </ul>
+                        </div>
+                        <div>
+                            <h5 class="font-medium text-gray-700 mb-2">Measurements Taken</h5>
+                            <ul class="text-sm space-y-1">
+                                ${analysisResults.sportSpecific.measurements.map(measurement => 
+                                    `<li class="flex items-center"><span class="text-blue-500 mr-2">•</span>${measurement}</li>`
+                                ).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Detailed Recommendations -->
+                <div class="bg-purple-50 p-4 rounded-lg">
+                    <h4 class="font-semibold text-gray-800 mb-3 flex items-center">
+                        💡 Personalized Training Recommendations
+                    </h4>
+                    <div class="space-y-4">
+                        ${analysisResults.recommendations.map(rec => `
+                            <div class="bg-white p-3 rounded border-l-4 border-purple-500">
+                                <h5 class="font-medium text-gray-800 mb-2">${rec.title}</h5>
+                                <div class="grid md:grid-cols-2 gap-3 text-sm">
+                                    <div>
+                                        <span class="font-medium text-gray-700">Exercises:</span>
+                                        <ul class="mt-1 space-y-1">
+                                            ${rec.exercises.map(exercise => 
+                                                `<li class="text-gray-600">• ${exercise}</li>`
+                                            ).join('')}
+                                        </ul>
+                                    </div>
+                                    <div>
+                                        <div class="text-gray-600">
+                                            <span class="font-medium">Duration:</span> ${rec.duration}
+                                        </div>
+                                        <div class="text-gray-600">
+                                            <span class="font-medium">Frequency:</span> ${rec.frequency}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <!-- Progress Timeline -->
+                <div class="bg-indigo-50 p-4 rounded-lg">
+                    <h4 class="font-semibold text-gray-800 mb-3 flex items-center">
+                        📈 12-Week Progress Timeline
+                    </h4>
+                    <div class="space-y-3">
+                        ${analysisResults.timeline.map(milestone => `
+                            <div class="flex items-start space-x-3">
+                                <div class="bg-indigo-600 text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold">
+                                    ${milestone.week}
+                                </div>
+                                <div class="flex-1">
+                                    <div class="font-medium text-gray-800">${milestone.focus}</div>
+                                    <div class="text-sm text-gray-600">${milestone.target}</div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+            
+            // Insert before the save button
+            const saveButton = resultsContainer.querySelector('button');
+            resultsContainer.insertBefore(detailedSection, saveButton);
+            
+            // Update the simple recommendations list for backward compatibility
+            const recommendations = generateRecommendations(scores);
+            const drillsList = document.getElementById('recommendedDrills');
+            if (drillsList) {
+                drillsList.innerHTML = recommendations.map(rec => `<li>• ${rec}</li>`).join('');
+            }
+        }
+
+        // Keep the original function for backward compatibility
+        function displayPhysicalResults(scores) {
+            // Convert simple scores to detailed analysis format
+            const analysisResults = {
+                scores: scores,
+                sportSpecific: getSportSpecificMetrics(currentSport),
+                biomechanics: generateBiomechanicsData(),
+                recommendations: generateDetailedRecommendations(scores, currentSport),
+                comparison: generatePerformanceComparison(scores),
+                timeline: generateProgressTimeline()
+            };
+            
+            displayDetailedPhysicalResults(analysisResults);
+        }
+
+        // Generate recommendations
+        function generateRecommendations(scores) {
+            const recommendations = [];
+            if (scores.speed < 80) recommendations.push('Sprint intervals for speed improvement');
+            if (scores.strength < 80) recommendations.push('Strength training with weights');
+            if (scores.stamina < 80) recommendations.push('Endurance cardio sessions');
+            if (scores.posture < 80) recommendations.push('Core strengthening and flexibility work');
+            
+            if (recommendations.length === 0) {
+                recommendations.push('Maintain current training routine');
+                recommendations.push('Focus on sport-specific skills');
+            }
+            
+            return recommendations;
+        }
+
+        // Save physical results
+        function savePhysicalResults() {
+            const overall = parseInt(document.getElementById('overallPhysicalScore').textContent);
+            userScores.physical = overall;
+            closeModal('physicalModal');
+            updateResultsSummary();
+        }
+
+        // Reaction test functionality
+        function resetReactionTest() {
+            reactionAttempts = [];
+            currentAttempt = 0;
+            const button = document.getElementById('reactionButton');
+            button.className = 'w-32 h-32 bg-red-500 rounded-full mx-auto flex items-center justify-center cursor-pointer text-white font-bold text-lg transition-all duration-300';
+            button.textContent = 'WAIT';
+            button.onclick = null;
+            document.getElementById('reactionResults').classList.add('hidden');
+            document.getElementById('startReactionTest').classList.remove('hidden');
+            document.getElementById('nextAttempt').classList.add('hidden');
+            document.getElementById('nextToQuiz').classList.add('hidden');
+            document.getElementById('currentAttempt').textContent = '1';
+            document.getElementById('attemptProgress').style.width = '33%';
+            
+            // Clear previous attempt results
+            document.getElementById('attempt1Time').textContent = '--';
+            document.getElementById('attempt2Time').textContent = '--';
+            document.getElementById('attempt3Time').textContent = '--';
+            document.getElementById('averageReactionTime').textContent = '--';
+        }
+
+        function startReactionTest() {
+            const button = document.getElementById('reactionButton');
+            button.className = 'w-32 h-32 bg-red-500 rounded-full mx-auto flex items-center justify-center cursor-pointer text-white font-bold text-lg transition-all duration-300';
+            button.textContent = 'WAIT';
+            button.onclick = handleReactionClick;
+            document.getElementById('startReactionTest').classList.add('hidden');
+            
+            // Random delay between 2-5 seconds
+            const delay = Math.random() * 3000 + 2000;
+            reactionTimeout = setTimeout(() => {
+                if (button.textContent === 'WAIT') {
+                    button.className = 'w-32 h-32 bg-green-500 rounded-full mx-auto flex items-center justify-center cursor-pointer text-white font-bold text-lg transition-all duration-300';
+                    button.textContent = 'CLICK!';
+                    reactionStartTime = Date.now();
+                }
+            }, delay);
+        }
+
+        function handleReactionClick() {
+            const button = document.getElementById('reactionButton');
+            
+            if (button.textContent === 'CLICK!') {
+                // Valid click - record reaction time
+                const reactionTime = Date.now() - reactionStartTime;
+                reactionAttempts.push(reactionTime);
+                currentAttempt++;
+                
+                // Clear timeout
+                clearTimeout(reactionTimeout);
+                
+                // Update display for this attempt
+                document.getElementById(`attempt${currentAttempt}Time`).textContent = `${reactionTime}ms`;
+                
+                // Update progress
+                document.getElementById('currentAttempt').textContent = currentAttempt + 1;
+                document.getElementById('attemptProgress').style.width = `${(currentAttempt / 3) * 100}%`;
+                
+                // Show completion state
+                button.className = 'w-32 h-32 bg-blue-500 rounded-full mx-auto flex items-center justify-center text-white font-bold text-lg';
+                button.textContent = `${reactionTime}ms`;
+                button.onclick = null;
+                
+                // Check if we need more attempts
+                if (currentAttempt < 3) {
+                    // Show next attempt button
+                    setTimeout(() => {
+                        document.getElementById('nextAttempt').classList.remove('hidden');
+                    }, 1000);
+                } else {
+                    // All 3 attempts complete - calculate final results
+                    setTimeout(() => {
+                        calculateFinalReactionScore();
+                    }, 1000);
+                }
+                
+            } else if (button.textContent === 'WAIT') {
+                // Clicked too early
+                clearTimeout(reactionTimeout);
+                button.className = 'w-32 h-32 bg-yellow-500 rounded-full mx-auto flex items-center justify-center text-white font-bold text-lg';
+                button.textContent = 'TOO EARLY!';
+                button.onclick = null;
+                
+                // Reset after showing error
+                setTimeout(() => {
+                    button.className = 'w-32 h-32 bg-red-500 rounded-full mx-auto flex items-center justify-center cursor-pointer text-white font-bold text-lg transition-all duration-300';
+                    button.textContent = 'WAIT';
+                    button.onclick = handleReactionClick;
+                    
+                    // Restart the test for this attempt
+                    const delay = Math.random() * 3000 + 2000;
+                    reactionTimeout = setTimeout(() => {
+                        if (button.textContent === 'WAIT') {
+                            button.className = 'w-32 h-32 bg-green-500 rounded-full mx-auto flex items-center justify-center cursor-pointer text-white font-bold text-lg transition-all duration-300';
+                            button.textContent = 'CLICK!';
+                            reactionStartTime = Date.now();
+                        }
+                    }, delay);
+                }, 1500);
+            }
+        }
+
+        function nextReactionAttempt() {
+            document.getElementById('nextAttempt').classList.add('hidden');
+            startReactionTest();
+        }
+
+        function calculateFinalReactionScore() {
+            // Calculate average reaction time
+            const average = Math.round(reactionAttempts.reduce((a, b) => a + b, 0) / reactionAttempts.length);
+            document.getElementById('averageReactionTime').textContent = `${average}ms`;
+            
+            // Show results section
+            document.getElementById('reactionResults').classList.remove('hidden');
+            document.getElementById('nextToQuiz').classList.remove('hidden');
+            
+            // Update progress to show completion
+            document.getElementById('currentAttempt').textContent = '3';
+            document.getElementById('attemptProgress').style.width = '100%';
+        }
+
+        // Show quiz
+        function showQuiz() {
+            document.getElementById('reactionTest').classList.add('hidden');
+            document.getElementById('sportsQuiz').classList.remove('hidden');
+            currentQuizQuestion = 0;
+            quizAnswers = [];
+            displayQuizQuestion();
+        }
+
+        // Display quiz question
+        function displayQuizQuestion() {
+            // Get sport-specific questions or default
+            const sportQuestions = quizQuestions[currentSport] || quizQuestions.default;
+            
+            // Randomly select 5-8 questions from available questions
+            const numQuestions = Math.floor(Math.random() * 4) + 5; // 5-8 questions
+            let selectedQuestions = [];
+            
+            if (sportQuestions.length <= numQuestions) {
+                selectedQuestions = [...sportQuestions];
+            } else {
+                // Randomly select questions
+                const shuffled = [...sportQuestions].sort(() => 0.5 - Math.random());
+                selectedQuestions = shuffled.slice(0, numQuestions);
+            }
+            
+            // Store selected questions for this quiz session
+            if (currentQuizQuestion === 0) {
+                window.currentQuizQuestions = selectedQuestions;
+            }
+            
+            const question = window.currentQuizQuestions[currentQuizQuestion];
+            
+            document.getElementById('currentQuestion').textContent = currentQuizQuestion + 1;
+            document.getElementById('totalQuestions').textContent = window.currentQuizQuestions.length;
+            document.getElementById('quizProgress').style.width = `${((currentQuizQuestion + 1) / window.currentQuizQuestions.length) * 100}%`;
+            
+            const container = document.getElementById('questionContainer');
+            container.innerHTML = `
+                <div class="mb-6">
+                    <h4 class="text-lg font-semibold text-gray-800 mb-4">${question.question}</h4>
+                    <div class="space-y-3">
+                        ${question.options.map((option, index) => `
+                            <button onclick="selectQuizAnswer(${index})" class="quiz-option w-full text-left p-4 border border-gray-300 rounded-lg hover:bg-blue-50 transition duration-300">
+                                ${option}
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        // Select quiz answer
+        function selectQuizAnswer(answerIndex) {
+            const question = window.currentQuizQuestions[currentQuizQuestion];
+            
+            quizAnswers.push({
+                question: currentQuizQuestion,
+                answer: answerIndex,
+                correct: answerIndex === question.correct
+            });
+            
+            currentQuizQuestion++;
+            
+            if (currentQuizQuestion < window.currentQuizQuestions.length) {
+                displayQuizQuestion();
+            } else {
+                showMentalResults();
+            }
+        }
+
+        // Show mental results
+        function showMentalResults() {
+            document.getElementById('sportsQuiz').classList.add('hidden');
+            document.getElementById('mentalResults').classList.remove('hidden');
+            
+            // Calculate reaction score from average reaction time
+            const averageReactionTimeText = document.getElementById('averageReactionTime').textContent;
+            const averageReactionTime = parseInt(averageReactionTimeText.replace('ms', ''));
+            
+            // Convert reaction time to score (200ms = 100 points, 500ms = 70 points, 800ms+ = 40 points)
+            let reactionScore;
+            if (averageReactionTime <= 200) {
+                reactionScore = 100;
+            } else if (averageReactionTime <= 300) {
+                reactionScore = Math.round(100 - ((averageReactionTime - 200) * 0.3));
+            } else if (averageReactionTime <= 500) {
+                reactionScore = Math.round(70 - ((averageReactionTime - 300) * 0.15));
+            } else if (averageReactionTime <= 800) {
+                reactionScore = Math.round(40 - ((averageReactionTime - 500) * 0.1));
+            } else {
+                reactionScore = 30;
+            }
+            
+            // Ensure score is within bounds
+            reactionScore = Math.max(30, Math.min(100, reactionScore));
+            
+            // Calculate quiz score
+            const correctAnswers = quizAnswers.filter(a => a.correct).length;
+            const totalQuestions = quizAnswers.length;
+            const quizScore = Math.round((correctAnswers / totalQuestions) * 100);
+            
+            // Calculate overall mental score (40% reaction + 60% quiz)
+            const mentalScore = Math.round(reactionScore * 0.4 + quizScore * 0.6);
+            
+            // Display all scores
+            document.getElementById('reactionScoreDisplay').textContent = reactionScore;
+            document.getElementById('quizScoreDisplay').textContent = quizScore;
+            document.getElementById('overallMentalScore').textContent = mentalScore;
+            
+            // Add detailed breakdown
+            const resultsDiv = document.getElementById('mentalResults');
+            let breakdownDiv = resultsDiv.querySelector('.score-breakdown');
+            if (!breakdownDiv) {
+                breakdownDiv = document.createElement('div');
+                breakdownDiv.className = 'score-breakdown bg-blue-50 p-4 rounded-lg mb-4';
+                resultsDiv.insertBefore(breakdownDiv, resultsDiv.querySelector('.text-center'));
+            }
+            
+            breakdownDiv.innerHTML = `
+                <h4 class="font-semibold text-gray-800 mb-3">Score Breakdown:</h4>
+                <div class="grid grid-cols-2 gap-4 text-sm">
+                    <div>
+                        <div class="text-gray-600">Reaction Test:</div>
+                        <div class="font-medium">${averageReactionTime}ms → ${reactionScore} points</div>
+                        <div class="text-xs text-gray-500">Weight: 40%</div>
+                    </div>
+                    <div>
+                        <div class="text-gray-600">Quiz Results:</div>
+                        <div class="font-medium">${correctAnswers}/${totalQuestions} correct → ${quizScore} points</div>
+                        <div class="text-xs text-gray-500">Weight: 60%</div>
+                    </div>
+                </div>
+                <div class="mt-3 pt-3 border-t border-blue-200">
+                    <div class="font-semibold text-blue-800">Final Mental Score: ${mentalScore}/100</div>
+                </div>
+            `;
+        }
+
+        // Save mental results
+        function saveMentalResults() {
+            const mentalScore = parseInt(document.getElementById('overallMentalScore').textContent);
+            userScores.mental = mentalScore;
+            closeModal('mentalModal');
+            updateResultsSummary();
+        }
+
+        // Handle certificate upload
+        function handleCertificateUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const fileSizeMB = file.size / (1024 * 1024);
+                if (fileSizeMB < 0 || fileSizeMB > 100) {
+                    alert('Certificate file size must be between 0MB and 100MB only!');
+                    event.target.value = '';
+                    return;
+                }
+                // Just store the file reference, actual processing happens on button click
+                console.log('Certificate file selected:', file.name, `(${fileSizeMB.toFixed(1)}MB)`);
+            }
+        }
+
+        // Process certificate
+        function processCertificate() {
+            const level = document.getElementById('certificateLevel').value;
+            const position = document.getElementById('certificatePosition').value;
+            const year = document.getElementById('certificateYear').value;
+            const game = document.getElementById('certificateGame').value;
+            
+            if (!year || !game) {
+                alert('Please fill in all fields');
+                return;
+            }
+            
+            // Simulate processing
+            setTimeout(() => {
+                const scores = calculateCertificateScore(level, position, year);
+                displayCertificateResults(level, position, year, game, scores);
+            }, 1500);
+        }
+
+        // Calculate certificate score
+        function calculateCertificateScore(level, position, year) {
+            const baseScores = {
+                national: 100,
+                state: 70,
+                district: 30,
+                division: 20
+            };
+            
+            const positionBonus = {
+                '1': 20,  // 1st position
+                '2': 15,  // 2nd position
+                '3': 10,  // 3rd position
+                'participation': 0
+            };
+            
+            let baseScore = baseScores[level];
+            let bonus = positionBonus[position];
+            
+            // Add bonus for recent years
+            const currentYear = new Date().getFullYear();
+            const yearDiff = currentYear - parseInt(year);
+            if (yearDiff <= 2) bonus += 5;
+            
+            return {
+                base: baseScore,
+                positionBonus: positionBonus[position],
+                yearBonus: yearDiff <= 2 ? 5 : 0,
+                total: Math.min(100, baseScore + bonus)
+            };
+        }
+
+        // Display certificate results
+        function displayCertificateResults(level, position, year, game, scores) {
+            document.getElementById('certificateUpload').classList.add('hidden');
+            document.getElementById('certificateResults').classList.remove('hidden');
+            
+            const positionText = {
+                '1': '1st Position (Gold)',
+                '2': '2nd Position (Silver)', 
+                '3': '3rd Position (Bronze)',
+                'participation': 'Participation'
+            };
+            
+            document.getElementById('verifiedLevel').textContent = level.charAt(0).toUpperCase() + level.slice(1);
+            document.getElementById('verifiedYear').textContent = year;
+            document.getElementById('verifiedGame').textContent = game;
+            document.getElementById('basePoints').textContent = `${scores.base} (Base) + ${scores.positionBonus} (Position) + ${scores.yearBonus} (Recent)`;
+            document.getElementById('overallCertificateScore').textContent = scores.total;
+            
+            // Update the results display to show position
+            const resultsDiv = document.getElementById('certificateResults');
+            const existingPositionDiv = resultsDiv.querySelector('.position-info');
+            if (existingPositionDiv) existingPositionDiv.remove();
+            
+            const positionDiv = document.createElement('div');
+            positionDiv.className = 'position-info bg-yellow-50 p-4 rounded-lg mb-4';
+            positionDiv.innerHTML = `
+                <div class="grid grid-cols-2 gap-4 text-sm">
+                    <div><strong>Position:</strong> ${positionText[position]}</div>
+                    <div><strong>Level:</strong> ${level.charAt(0).toUpperCase() + level.slice(1)}</div>
+                    <div><strong>Year:</strong> ${year}</div>
+                    <div><strong>Game:</strong> ${game}</div>
+                </div>
+            `;
+            
+            resultsDiv.insertBefore(positionDiv, resultsDiv.querySelector('.text-center'));
+        }
+
+        // Save certificate results
+        function saveCertificateResults() {
+            const certificateScore = parseInt(document.getElementById('overallCertificateScore').textContent);
+            userScores.certificate = certificateScore;
+            closeModal('certificateModal');
+            updateResultsSummary();
+        }
+
+        // Update results summary
+        function updateResultsSummary() {
+            const summary = document.getElementById('resultsSummary');
+            
+            // Update individual scores
+            document.getElementById('physicalScore').textContent = userScores.physical || '--';
+            document.getElementById('mentalScore').textContent = userScores.mental || '--';
+            document.getElementById('certificateScore').textContent = userScores.certificate || '--';
+            
+            // Calculate composite score if all components are available
+            if (userScores.physical !== null && userScores.mental !== null && userScores.certificate !== null) {
+                const composite = Math.round(
+                    userScores.physical * 0.45 + 
+                    userScores.mental * 0.35 + 
+                    userScores.certificate * 0.20
+                );
+                
+                userScores.composite = composite;
+                document.getElementById('compositeScore').textContent = composite;
+                
+                // Determine talent category
+                let category = 'Development';
+                if (composite >= 90) category = 'Elite';
+                else if (composite >= 80) category = 'Advanced';
+                else if (composite >= 70) category = 'Emerging';
+                
+                document.getElementById('talentCategory').textContent = `${category} Level Athlete`;
+                
+                // Generate and display recommendations
+                generatePersonalizedRecommendations();
+                
+                // Add to leaderboard
+                addToLeaderboard();
+            }
+            
+            summary.classList.remove('hidden');
+        }
+
+        // Generate personalized recommendations
+        function generatePersonalizedRecommendations() {
+            const recommendations = [];
+            const scores = userScores;
+            
+            // Physical recommendations
+            if (scores.physical < 70) {
+                recommendations.push({
+                    icon: '💪',
+                    title: 'Physical Conditioning Priority',
+                    description: 'Focus on building fundamental fitness through structured training programs.',
+                    actions: ['Join a fitness program', 'Work with a personal trainer', 'Follow sport-specific conditioning']
+                });
+            } else if (scores.physical < 85) {
+                recommendations.push({
+                    icon: '🏃‍♂️',
+                    title: 'Advanced Physical Training',
+                    description: 'Enhance your physical performance with specialized training techniques.',
+                    actions: ['Incorporate plyometric exercises', 'Focus on sport-specific movements', 'Add strength training']
+                });
+            } else {
+                recommendations.push({
+                    icon: '🏆',
+                    title: 'Elite Physical Maintenance',
+                    description: 'Maintain your excellent physical condition and prevent injuries.',
+                    actions: ['Regular recovery sessions', 'Periodized training', 'Injury prevention protocols']
+                });
+            }
+            
+            // Mental recommendations
+            if (scores.mental < 70) {
+                recommendations.push({
+                    icon: '🧠',
+                    title: 'Mental Skills Development',
+                    description: 'Build fundamental mental skills for better performance under pressure.',
+                    actions: ['Practice meditation and mindfulness', 'Work with sports psychologist', 'Learn visualization techniques']
+                });
+            } else if (scores.mental < 85) {
+                recommendations.push({
+                    icon: '🎯',
+                    title: 'Advanced Mental Training',
+                    description: 'Develop advanced mental strategies for competitive excellence.',
+                    actions: ['Practice pressure situations', 'Develop pre-competition routines', 'Study game psychology']
+                });
+            } else {
+                recommendations.push({
+                    icon: '🧘‍♂️',
+                    title: 'Mental Performance Optimization',
+                    description: 'Fine-tune your mental game for peak performance.',
+                    actions: ['Advanced visualization', 'Mental rehearsal techniques', 'Competitive mindset training']
+                });
+            }
+            
+            // Certificate/Competition recommendations
+            if (scores.certificate < 50) {
+                recommendations.push({
+                    icon: '🏅',
+                    title: 'Competition Experience',
+                    description: 'Gain valuable competitive experience to build your sports resume.',
+                    actions: ['Participate in local tournaments', 'Join district-level competitions', 'Build competition experience']
+                });
+            } else if (scores.certificate < 80) {
+                recommendations.push({
+                    icon: '🥇',
+                    title: 'Higher Level Competition',
+                    description: 'Aim for state and national level competitions to showcase your talent.',
+                    actions: ['Target state championships', 'Seek sponsorship opportunities', 'Join elite training programs']
+                });
+            } else {
+                recommendations.push({
+                    icon: '🌟',
+                    title: 'Elite Competition Strategy',
+                    description: 'Maintain your competitive edge and explore professional opportunities.',
+                    actions: ['International competitions', 'Professional coaching', 'Sponsorship and career planning']
+                });
+            }
+            
+            // Sport-specific recommendations
+            const sportSpecificTips = getSportSpecificRecommendations(currentSport, scores);
+            if (sportSpecificTips) {
+                recommendations.push(sportSpecificTips);
+            }
+            
+            // Display recommendations
+            const container = document.getElementById('recommendationsList');
+            container.innerHTML = recommendations.map(rec => `
+                <div class="bg-white rounded-lg p-4 border-l-4 border-blue-500">
+                    <div class="flex items-start space-x-3">
+                        <div class="text-2xl">${rec.icon}</div>
+                        <div class="flex-1">
+                            <h5 class="font-semibold text-gray-800 mb-2">${rec.title}</h5>
+                            <p class="text-gray-600 text-sm mb-3">${rec.description}</p>
+                            <div class="space-y-1">
+                                ${rec.actions.map(action => `
+                                    <div class="flex items-center text-sm text-gray-700">
+                                        <span class="text-green-500 mr-2">•</span>
+                                        ${action}
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Get sport-specific recommendations
+        function getSportSpecificRecommendations(sport, scores) {
+            const sportTips = {
+                Cricket: {
+                    icon: '🏏',
+                    title: 'Cricket-Specific Development',
+                    description: 'Focus on cricket fundamentals and match situations.',
+                    actions: ['Practice in nets regularly', 'Work on specific batting/bowling techniques', 'Study match situations', 'Improve fielding positions']
+                },
+                Football: {
+                    icon: '⚽',
+                    title: 'Football Skills Enhancement',
+                    description: 'Develop technical skills and tactical understanding.',
+                    actions: ['Practice ball control daily', 'Work on passing accuracy', 'Study tactical formations', 'Improve physical endurance']
+                },
+                Basketball: {
+                    icon: '🏀',
+                    title: 'Basketball Performance',
+                    description: 'Focus on shooting, dribbling, and court awareness.',
+                    actions: ['Practice shooting form', 'Improve dribbling skills', 'Study game film', 'Work on defensive positioning']
+                },
+                Tennis: {
+                    icon: '🎾',
+                    title: 'Tennis Technique',
+                    description: 'Refine strokes and develop match strategy.',
+                    actions: ['Perfect serve technique', 'Practice return of serve', 'Work on footwork', 'Develop match tactics']
+                },
+                Athletics: {
+                    icon: '🏃',
+                    title: 'Athletic Performance',
+                    description: 'Focus on technique and event-specific training.',
+                    actions: ['Perfect running form', 'Work on starts/finishes', 'Event-specific drills', 'Track performance metrics']
+                }
+            };
+            
+            return sportTips[sport] || {
+                icon: '🎯',
+                title: 'Sport-Specific Training',
+                description: 'Focus on fundamental skills and techniques for your sport.',
+                actions: ['Practice basic techniques', 'Study sport rules and strategies', 'Work with qualified coaches', 'Join training groups']
+            };
+        }
+
+        // Add to leaderboard
+        function addToLeaderboard() {
+            const existingIndex = leaderboardData.findIndex(entry => 
+                entry.name === currentUser && entry.sport === currentSport
+            );
+            
+            const newEntry = {
+                name: currentUser,
+                sport: currentSport,
+                composite: userScores.composite,
+                physical: userScores.physical,
+                mental: userScores.mental,
+                certificate: userScores.certificate,
+                timestamp: new Date()
+            };
+            
+            if (existingIndex >= 0) {
+                leaderboardData[existingIndex] = newEntry;
+            } else {
+                leaderboardData.push(newEntry);
+            }
+            
+            // Sort leaderboard
+            leaderboardData.sort((a, b) => {
+                if (b.composite !== a.composite) return b.composite - a.composite;
+                if (b.certificate !== a.certificate) return b.certificate - a.certificate;
+                if (b.physical !== a.physical) return b.physical - a.physical;
+                return b.mental - a.mental;
+            });
+        }
+
+        // View leaderboard
+        function viewLeaderboard() {
+            document.getElementById('leaderboardModal').classList.remove('hidden');
+            populateLeaderboard();
+        }
+
+        // Populate leaderboard
+        function populateLeaderboard() {
+            const content = document.getElementById('leaderboardContent');
+            
+            if (leaderboardData.length === 0) {
+                content.innerHTML = '<div class="text-center text-gray-500 py-8">No entries yet. Be the first to complete all assessments!</div>';
+                return;
+            }
+            
+            content.innerHTML = leaderboardData.map((entry, index) => `
+                <div class="leaderboard-item bg-gray-50 rounded-lg p-4 flex items-center justify-between">
+                    <div class="flex items-center space-x-4">
+                        <div class="text-2xl font-bold ${index < 3 ? 'text-yellow-500' : 'text-gray-500'}">
+                            ${index + 1}${index === 0 ? '🥇' : index === 1 ? '🥈' : index === 2 ? '🥉' : ''}
+                        </div>
+                        <div>
+                            <div class="font-semibold text-gray-800">${entry.name}</div>
+                            <div class="text-sm text-gray-600">${entry.sport}</div>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-2xl font-bold text-blue-600">${entry.composite}</div>
+                        <div class="text-xs text-gray-500">P:${entry.physical} M:${entry.mental} C:${entry.certificate}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Generate report
+        function generateReport() {
+            const report = {
+                user: currentUser,
+                sport: currentSport,
+                scores: userScores,
+                timestamp: new Date().toISOString(),
+                recommendations: generateOverallRecommendations()
+            };
+            
+            // Simulate API call
+            console.log('Generated report:', report);
+            alert('Report generated successfully! Check console for details.');
+        }
+
+        // Generate overall recommendations
+        function generateOverallRecommendations() {
+            const recommendations = [];
+            
+            if (userScores.physical < 70) {
+                recommendations.push('Focus on improving physical conditioning');
+            }
+            if (userScores.mental < 70) {
+                recommendations.push('Work on mental strength and sports psychology');
+            }
+            if (userScores.certificate < 50) {
+                recommendations.push('Participate in more competitive events');
+            }
+            
+            if (recommendations.length === 0) {
+                recommendations.push('Excellent performance across all areas!');
+                recommendations.push('Consider advanced training programs');
+            }
+            
+            return recommendations;
+        }
+
+        // API simulation functions (these would connect to real backend)
+        async function simulateAPICall(endpoint, data) {
+            console.log(`API Call to ${endpoint}:`, data);
+            return new Promise(resolve => {
+                setTimeout(() => {
+                    resolve({ success: true, data: data });
+                }, 1000);
+            });
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98156aca75547ea9',t:'MTc1ODI0NjQ2OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
